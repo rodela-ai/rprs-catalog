@@ -74,7 +74,7 @@ FIPS 206 (FN-DSA) and FIPS 207 (HQC) are in development. An implementation MUST 
 
 ## 4. Algorithm catalog
 
-The catalog MUST be a versioned data file named `algorithms.yaml` and MUST conform to the published JSON Schema.
+The catalog MUST be a versioned data file named `algorithms.yaml` and MUST conform to the catalog contract defined by this standard.
 
 Each entry MUST contain:
 
@@ -172,7 +172,7 @@ An implementation is RPRS 0.1 conformant only if it:
 6. emits a valid level or unknown;
 7. does not use dependency versions as algorithm evidence;
 8. does not claim certification;
-9. passes the published conformance fixtures.
+9. passes the conformance suite maintained with the reference implementation.
 
 The conformance suite is normative. It is maintained privately by Rodela together with the reference implementation. A product that cannot pass the suite MUST NOT claim RPRS conformance.
 
