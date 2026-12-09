@@ -91,6 +91,27 @@ The catalog MUST NOT contain a claim that an algorithm is approved unless a fina
 
 The catalog is data. Adding an algorithm or an alias MUST NOT require changing application code.
 
+### 4.1 Status semantics and why classical is not post-quantum
+
+The catalog `status` field is normative. It answers two different questions: whether an algorithm is expected to resist a cryptographically relevant quantum computer, and whether it is safe to use as the only public-key mechanism in a system that claims post-quantum readiness.
+
+| Status | Meaning | Post-quantum by itself |
+| --- | --- | --- |
+| `pqc` | The algorithm is a final NIST post-quantum standard or an equivalent final standard. | Yes, when it is actually used for the relevant operation. |
+| `hybrid` | The construction combines a classical algorithm with a post-quantum algorithm. | Transitional. It resists Shor only while the post-quantum component is present and correctly negotiated. |
+| `classical` | RSA, finite-field Diffie-Hellman, ECDH, ECDSA, EdDSA, or another public-key algorithm based on factoring or discrete logarithms. | No. Shor's algorithm solves the underlying problem on a sufficiently large quantum computer. |
+| `quantum-broken` | A public-key algorithm or parameter set whose security depends on factoring or discrete logarithms. | No. It is expected to fall to Shor. |
+| `classically-broken` | An algorithm or parameter set broken by classical cryptanalysis, independent of quantum computing. | No. A classical break is already enough. |
+| `deprecated` | A protocol or algorithm that is no longer recommended, such as TLS 1.0 or TLS 1.1. | No. Deprecation does not add quantum resistance. |
+| `weakened` | A reduced parameter set or construction with less security than its family normally provides. | No. It may be attacked even faster. |
+| `acceptable` | A symmetric cipher, hash, or protocol version that is acceptable for its own role. | Not sufficient. It does not establish a post-quantum public-key exchange or signature. |
+| `candidate` | A proposed post-quantum algorithm whose standard is not final. | Not yet. It MUST NOT raise a readiness level. |
+| `unknown` | The implementation has insufficient evidence to identify the mechanism. | Unknown. It MUST NOT be reported as clean. |
+
+An algorithm is not post-quantum merely because it appears in a modern protocol. TLS 1.3 with X25519 or secp256r1 is still classical key agreement. A TLS 1.3 connection is post-quantum only when it negotiates a hybrid or post-quantum group such as X25519MLKEM768. AES-256 and SHA-384 are not broken by Shor in the same way as RSA, but a system that uses them with classical key establishment and classical signatures is not post-quantum ready.
+
+The catalog status and the readiness level are different things. The status describes one algorithm. The level describes the evidence for the artifact as a whole, including both key establishment and signatures.
+
 ## 5. Evidence model
 
 Every occurrence MUST contain:
@@ -136,6 +157,18 @@ The level applies to the artifact, not to an organization.
 **Unknown.** The implementation has no direct public-key evidence, or has only one side of the public-key pair (key establishment without signatures, or signatures without key establishment). The report MUST say unknown, not clean.
 
 A `candidate` algorithm does not raise the level. A protocol version, hash, or symmetric algorithm does not by itself establish a public-key readiness level.
+
+### 7.1 Reading a readiness level
+
+A level is evidence about the artifact, not a certification and not a statement that every algorithm in the artifact is post-quantum.
+
+- Level 0 means the direct public-key evidence is classical or quantum-broken. RSA, ECDSA, EdDSA, finite-field Diffie-Hellman, ECDH, and X25519 are examples. They are not post-quantum because a cryptographically relevant quantum computer running Shor's algorithm can recover the private key or solve the underlying problem.
+- Level 1 means key establishment has a hybrid or post-quantum component, but signatures remain classical. The connection may resist key recovery, but authentication can still fail.
+- Level 2 means both key establishment and signatures have a hybrid or post-quantum component. A classical fallback may remain, so this is not the same as no classical cryptography anywhere.
+- Level 3 means key establishment and signatures are post-quantum and no classical fallback remains.
+- Unknown means the implementation lacks direct public-key evidence, or has only one side of the public-key pair. Unknown is not clean.
+
+The complete status semantics are in 4.1. The level definitions are in this section. A report that shows a level without those two references is incomplete.
 
 ## 8. Report and CBOM
 
