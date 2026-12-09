@@ -3,7 +3,7 @@
 This repository contains two public reference artifacts:
 
 - `algorithms.yaml`: the RPRS algorithm catalog.
-- `standard/RPRS-0.1.md`: the Rodela Post-Quantum Readiness Standard, RPRS 0.1.
+- `standard/RPRS-0.1.md`: the Rodela Post-Quantum Security Verification Catalog Standard, RPRS 0.1.
 
 The repository is public for reading and reference. It is not open source. RODELA.AI owns the copyright and all rights are reserved. See `LICENSE`.
 
