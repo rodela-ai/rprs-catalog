@@ -1,5 +1,5 @@
 version: 1
-updated: "2026-12-09"
+updated: "2026-12-10"
 algorithms:
   - id: rsa
     name: RSA
@@ -290,6 +290,21 @@ algorithms:
       - FIPS 204
     references:
       - https://csrc.nist.gov/pubs/fips/204/final
+
+  - id: mldsa44-ed25519
+    name: ML-DSA-44 + Ed25519
+    family: signature
+    status: hybrid
+    aliases:
+      - ssh-mldsa44-ed25519
+      - mldsa44-ed25519
+      - MLDSA44-Ed25519
+    standards:
+      - draft-ietf-sshm-composite-sigs
+    references:
+      - https://www.openssh.com/txt/release-10.6
+      - https://datatracker.ietf.org/doc/draft-ietf-sshm-composite-sigs/
+    notes: "Composite signature enabled in OpenSSH 10.6. It combines ML-DSA-44 with classical Ed25519. It is hybrid and transitional, not pure post-quantum."
 
   - id: ml-dsa-65
     name: ML-DSA-65
