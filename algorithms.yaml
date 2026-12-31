@@ -1,5 +1,5 @@
 version: 1
-updated: "2026-12-10"
+updated: "2026-12-31"
 algorithms:
   - id: rsa
     name: RSA
@@ -17,10 +17,11 @@ algorithms:
       - PKCS#1
     references:
       - https://csrc.nist.gov/pubs/ir/8547/final
+      - https://csrc.nist.gov/projects/crypto-transitions/timelines
     migration:
-      deprecated_after: "2030"
-      disallowed_after: "2035"
-    notes: "Quantum-vulnerable under Shor. Migrate signatures to ML-DSA or SLH-DSA."
+      deprecated_after: "2028"
+      disallowed_after: "2032"
+    notes: "Quantum-vulnerable under Shor. NIST transition timelines updated 2026-12-30: RSA >=2048 is acceptable through 2028, deprecated 2029-2032, and disallowed after 2032. Migrate signatures to ML-DSA or SLH-DSA."
 
   - id: ecdsa
     name: ECDSA
@@ -38,10 +39,11 @@ algorithms:
       - FIPS 186-5
     references:
       - https://csrc.nist.gov/pubs/ir/8547/final
+      - https://csrc.nist.gov/projects/crypto-transitions/timelines
     migration:
-      deprecated_after: "2030"
-      disallowed_after: "2035"
-    notes: "Quantum-vulnerable under Shor. The curve does not change the quantum status."
+      deprecated_after: "2026"
+      disallowed_after: "2027"
+    notes: "Quantum-vulnerable under Shor. NIST deprecates curves below 384 bits (including P-256) now and disallows them after 2027; P-384 and P-521 are deprecated after 2028 and disallowed after 2032. Migration dates here use the earliest curve."
 
   - id: eddsa
     name: EdDSA
@@ -56,10 +58,11 @@ algorithms:
       - RFC 8032
     references:
       - https://csrc.nist.gov/pubs/ir/8547/final
+      - https://csrc.nist.gov/projects/crypto-transitions/timelines
     migration:
-      deprecated_after: "2030"
-      disallowed_after: "2035"
-    notes: "Classically strong, but quantum-vulnerable under Shor."
+      deprecated_after: "2026"
+      disallowed_after: "2027"
+    notes: "Classically strong, but quantum-vulnerable under Shor. NIST deprecates Ed25519 now and disallows it after 2027; Ed448 is deprecated after 2028 and disallowed after 2032. Migration dates here use the earliest curve."
 
   - id: dsa
     name: DSA
@@ -72,9 +75,10 @@ algorithms:
       - FIPS 186-4
     references:
       - https://csrc.nist.gov/pubs/ir/8547/final
+      - https://csrc.nist.gov/projects/crypto-transitions/timelines
     migration:
-      deprecated_after: "2030"
-      disallowed_after: "2035"
+      disallowed_after: "2026"
+    notes: "Quantum-vulnerable under Shor. NIST disallows DSA signing now; verification is legacy use."
 
   - id: dh
     name: Diffie-Hellman
@@ -88,9 +92,11 @@ algorithms:
       - RFC 3526
     references:
       - https://csrc.nist.gov/pubs/ir/8547/final
+      - https://csrc.nist.gov/projects/crypto-transitions/timelines
     migration:
-      deprecated_after: "2030"
-      disallowed_after: "2035"
+      deprecated_after: "2028"
+      disallowed_after: "2032"
+    notes: "Quantum-vulnerable under Shor. NIST disallows FIPS 186-type DH and deprecated groups such as IKE 22-24 now; safe-prime groups >=2048 are deprecated after 2028 and disallowed after 2032."
 
   - id: ecdh
     name: ECDH
@@ -103,21 +109,27 @@ algorithms:
       - FIPS 186-5
     references:
       - https://csrc.nist.gov/pubs/ir/8547/final
+      - https://csrc.nist.gov/projects/crypto-transitions/timelines
     migration:
-      deprecated_after: "2030"
-      disallowed_after: "2035"
+      deprecated_after: "2026"
+      disallowed_after: "2027"
+    notes: "Quantum-vulnerable under Shor. NIST deprecates P-224 and P-256 now and disallows them after 2027; P-384 and P-521 are deprecated after 2028 and disallowed after 2032. Migration dates here use the earliest curve."
 
   - id: x25519
     name: X25519
     family: key-exchange
-    status: classical
+    status: deprecated
     aliases:
       - X25519
     standards:
       - RFC 7748
     references:
       - https://www.rfc-editor.org/rfc/rfc7748
-    notes: "Classical ECDH. Use X25519MLKEM768 for hybrid PQC key establishment."
+      - https://csrc.nist.gov/projects/crypto-transitions/timelines
+    migration:
+      deprecated_after: "2026"
+      disallowed_after: "2027"
+    notes: "Classical ECDH. NIST transition timelines updated 2026-12-30 deprecate curves below 384 bits, including X25519, now; disallowed after 2027. Use X25519MLKEM768 for hybrid PQC key establishment."
 
   - id: x448
     name: X448
@@ -129,11 +141,16 @@ algorithms:
       - RFC 7748
     references:
       - https://www.rfc-editor.org/rfc/rfc7748
+      - https://csrc.nist.gov/projects/crypto-transitions/timelines
+    migration:
+      deprecated_after: "2028"
+      disallowed_after: "2032"
+    notes: "Classical ECDH. NIST transition timelines updated 2026-12-30 deprecate larger curves such as X448 after 2028; disallowed after 2032."
 
   - id: secp256r1
     name: P-256
     family: key-exchange
-    status: classical
+    status: deprecated
     aliases:
       - secp256r1
       - prime256v1
@@ -142,6 +159,11 @@ algorithms:
       - FIPS 186-5
     references:
       - https://csrc.nist.gov/pubs/ir/8547/final
+      - https://csrc.nist.gov/projects/crypto-transitions/timelines
+    migration:
+      deprecated_after: "2026"
+      disallowed_after: "2027"
+    notes: "NIST transition timelines updated 2026-12-30 deprecate P-256 now; disallowed after 2027 except legacy verification and key recomputation."
 
   - id: secp384r1
     name: P-384
@@ -154,6 +176,11 @@ algorithms:
       - FIPS 186-5
     references:
       - https://csrc.nist.gov/pubs/ir/8547/final
+      - https://csrc.nist.gov/projects/crypto-transitions/timelines
+    migration:
+      deprecated_after: "2028"
+      disallowed_after: "2032"
+    notes: "NIST transition timelines updated 2026-12-30 deprecate P-384 after 2028; disallowed after 2032."
 
   - id: ml-kem
     name: ML-KEM

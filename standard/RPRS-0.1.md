@@ -42,6 +42,7 @@ The following documents are normative for the algorithm and protocol vocabulary:
 - NIST SP 800-208, Recommendation for Stateful Hash-Based Signature Schemes.
 - NIST SP 800-227, Recommendations for Key-Encapsulation Mechanisms.
 - NIST IR 8547, Transition to Post-Quantum Cryptography Standards.
+- NIST Cryptographic Algorithm Transitions, transition timelines, updated 2026-12-30.
 - IETF RFC 10024, Post-Quantum Traditional Hybrid Key Agreement Mechanisms for TLS 1.3.
 - IETF RFC 9954, Hybrid Key Exchange in TLS 1.3.
 - IETF RFC 10042, Post-Quantum Traditional Hybrid Key Exchange with ML-KEM for SSH.
