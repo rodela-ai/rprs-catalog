@@ -1,5 +1,5 @@
 version: 1
-updated: "2026-12-31"
+updated: "2027-01-01"
 algorithms:
   - id: rsa
     name: RSA
@@ -332,6 +332,22 @@ algorithms:
       - https://www.openssh.com/txt/release-10.6
       - https://datatracker.ietf.org/doc/draft-ietf-sshm-composite-sigs/
     notes: "Composite signature enabled in OpenSSH 10.6. It combines ML-DSA-44 with classical Ed25519. It is hybrid and transitional, not pure post-quantum."
+
+  - id: mldsa87-p384
+    name: ML-DSA-87 + P-384
+    family: signature
+    status: hybrid
+    aliases:
+      - ssh-mldsa87-p384
+      - ssh-mldsa87-p384-cert
+      - mldsa87-p384
+      - MLDSA87-P384
+    standards:
+      - draft-ietf-sshm-composite-sigs
+    references:
+      - https://www.openssh.com/txt/release-10.7
+      - https://datatracker.ietf.org/doc/draft-ietf-sshm-composite-sigs/
+    notes: "Composite signature enabled in OpenSSH 10.7. It combines ML-DSA-87 with classical ECDSA P-384. It is hybrid and transitional, not pure post-quantum."
 
   - id: ml-dsa-65
     name: ML-DSA-65
